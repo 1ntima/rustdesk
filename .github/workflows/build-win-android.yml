@@ -98,17 +98,17 @@ jobs:
         with:
           toolchain: ${{ env.RUST_VERSION }}
           targets: aarch64-linux-android
-
       - name: Build Android APK
         env:
           RENDEZVOUS_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
           RS_PUB_KEY: ${{ secrets.RS_PUB_KEY }}
           RELAY_SERVER: ${{ secrets.RELAY_SERVER }}
+          GRADLE_OPTS: "-Xmx4g -Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g"
         run: |
           cd flutter
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> android/gradle.properties
           flutter pub get
           flutter build apk --release --target-platform android-arm64
-
       - uses: actions/upload-artifact@v4
         with:
           name: RM connect v2 - Android arm64
